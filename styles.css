@@ -833,6 +833,10 @@ body.is-loaded .hero-card-img {
 .case-matchguard .case-role { color: #1e5ba8; }
 .case-matchguard .case-proof strong { color: #0d2845; }
 .case-matchguard .case-proof li::before { background: #1e5ba8; }
+.case-dayofglow { background: linear-gradient(150deg, #fcf5ee, #f8e8dc 65%, #f5dfd8); }
+.case-dayofglow .case-role { color: #9a5b32; }
+.case-dayofglow .case-proof strong { color: #3d2416; }
+.case-dayofglow .case-proof li::before { background: #9a5b32; }
 .case-baganetic { background: linear-gradient(150deg, #fdf3e3, #fbe8d8 70%, #f7ddca); }
 .case-mobile   { background: linear-gradient(150deg, #fbf4e8, #f3e4cc 60%, #ead3b7); }
 .case-mobile, .case-mobile h3 { color: #33251d; }
@@ -1275,6 +1279,9 @@ body.is-loaded .hero-card-img {
 .mini-case-mark.geo {
   background: linear-gradient(145deg, #0369a1, #0d9488);
 }
+.mini-case-mark.map {
+  background: linear-gradient(145deg, #047857, #0284c7);
+}
 .mini-case-action { align-self: center; }
 
 /* ---------- Recognition & Credentials ---------- */
@@ -1283,7 +1290,7 @@ body.is-loaded .hero-card-img {
 }
 .recognition-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--s-3);
 }
 .recognition-card {
@@ -1546,6 +1553,10 @@ body.is-loaded .hero-card-img {
 .case-matchguard:hover {
   box-shadow: 0 24px 56px -12px rgba(74, 68, 198, 0.22);
   border-color: rgba(74, 68, 198, 0.45);
+}
+.case-dayofglow:hover {
+  box-shadow: 0 24px 56px -12px rgba(154, 91, 50, 0.2);
+  border-color: rgba(154, 91, 50, 0.42);
 }
 .case-memoora:hover {
   box-shadow: 0 24px 56px -12px rgba(192, 132, 252, 0.24);
@@ -2265,6 +2276,14 @@ html[data-theme="dark"] .case-matchguard .case-role { color: #38bdf8; }
 html[data-theme="dark"] .case-matchguard .case-proof strong { color: #e0f2fe; }
 html[data-theme="dark"] .case-matchguard .case-proof li::before { background: #38bdf8; }
 
+html[data-theme="dark"] .case-dayofglow {
+  background: linear-gradient(150deg, #241918, #2f1f1d);
+  border: 1px solid rgba(244, 162, 118, 0.22);
+}
+html[data-theme="dark"] .case-dayofglow .case-role { color: #f4a276; }
+html[data-theme="dark"] .case-dayofglow .case-proof strong { color: #fde8dc; }
+html[data-theme="dark"] .case-dayofglow .case-proof li::before { background: #f4a276; }
+
 html[data-theme="dark"] .case-memoora {
   background: linear-gradient(150deg, #1b1433, #24163d);
   border: 1px solid rgba(192, 132, 252, 0.22);
@@ -2615,6 +2634,14 @@ html[data-theme="dark"] .metric-dist .metric-value {
   html:not([data-theme="light"]) .case-matchguard .case-role { color: #38bdf8; }
   html:not([data-theme="light"]) .case-matchguard .case-proof strong { color: #e0f2fe; }
   html:not([data-theme="light"]) .case-matchguard .case-proof li::before { background: #38bdf8; }
+
+  html:not([data-theme="light"]) .case-dayofglow {
+    background: linear-gradient(150deg, #241918, #2f1f1d);
+    border: 1px solid rgba(244, 162, 118, 0.22);
+  }
+  html:not([data-theme="light"]) .case-dayofglow .case-role { color: #f4a276; }
+  html:not([data-theme="light"]) .case-dayofglow .case-proof strong { color: #fde8dc; }
+  html:not([data-theme="light"]) .case-dayofglow .case-proof li::before { background: #f4a276; }
 
   html:not([data-theme="light"]) .case-memoora {
     background: linear-gradient(150deg, #1b1433, #24163d);
