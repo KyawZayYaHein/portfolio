@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Navbar, type ThemeMode } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { SystemsTheaterBand } from './components/SystemsTheaterBand';
 import { FlagshipWork } from './components/FlagshipWork';
+import { InteractiveLab } from './components/InteractiveLab';
 import { AdditionalSystems } from './components/AdditionalSystems';
 import { CredentialsLedger } from './components/CredentialsLedger';
 import { MethodologyAndContact } from './components/MethodologyAndContact';
 import { CommandPalette } from './components/CommandPalette';
+import { ProjectDrawer } from './components/ProjectDrawer';
+import type { FlagshipProject } from './data/portfolioData';
 
 function getInitialTheme(): ThemeMode {
   if (typeof document !== 'undefined') {
@@ -20,6 +22,7 @@ export function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('top');
+  const [selectedProject, setSelectedProject] = useState<FlagshipProject | null>(null);
 
   const handleThemeChange = useCallback((next: ThemeMode) => {
     setTheme(next);
@@ -36,11 +39,11 @@ export function App() {
     }
   }, []);
 
-  // Global Cmd+K / Ctrl+K shortcut for Command Palette
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setSelectedProject(null);
         setPaletteOpen((prev) => !prev);
       }
     };
@@ -48,9 +51,8 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Section scroll-spy for active header navigation indicator
   useEffect(() => {
-    const sectionIds = ['work', 'systems', 'index', 'contact'];
+    const sectionIds = ['work', 'lab', 'credentials', 'contact'];
     const onScroll = () => {
       const y = window.scrollY + 200;
       let current = 'top';
@@ -69,7 +71,6 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
-      {/* Fine tactile editorial grain overlay */}
       <div className="grain-overlay" aria-hidden="true" />
 
       <Navbar
@@ -81,12 +82,17 @@ export function App() {
 
       <main>
         <Hero theme={theme} />
-        <SystemsTheaterBand />
-        <FlagshipWork />
+        <FlagshipWork onSelectProject={setSelectedProject} />
+        <InteractiveLab />
         <AdditionalSystems />
         <CredentialsLedger />
         <MethodologyAndContact />
       </main>
+
+      <ProjectDrawer
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
 
       <CommandPalette
         open={paletteOpen}

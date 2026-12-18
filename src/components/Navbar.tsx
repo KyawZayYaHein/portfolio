@@ -13,10 +13,10 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { href: '#work', label: 'WORK', id: 'work' },
-  { href: '#systems', label: 'SYSTEMS', id: 'systems' },
-  { href: '#index', label: 'INDEX', id: 'index' },
-  { href: '#contact', label: 'CONTACT', id: 'contact' },
+  { href: '#work', label: 'Work', id: 'work' },
+  { href: '#lab', label: 'Interactive Lab', id: 'lab' },
+  { href: '#credentials', label: 'Credentials', id: 'credentials' },
+  { href: '#contact', label: 'Contact', id: 'contact' },
 ];
 
 export function Navbar({
@@ -32,66 +32,60 @@ export function Navbar({
       className="sticky top-0 z-40 border-b border-[var(--hairline)] backdrop-blur-md transition-colors duration-300"
       style={{ backgroundColor: 'var(--bg-nav)' }}
     >
-      <div className="arch-shell flex items-stretch justify-between">
-        {/* Brand Identity Cell */}
+      <div className="arch-shell flex items-center justify-between px-4 py-3 sm:px-8 lg:px-12">
+        {/* Zone 1: Brand Identity */}
         <a
           href="#top"
-          className="group flex items-center gap-3 px-4 py-3 sm:px-6 lg:border-r lg:border-[var(--hairline)] lg:pr-8"
+          className="group flex items-center gap-3"
           aria-label="Kyaw Zay Ya Hein — Return to top"
         >
           <span className="hidden sm:inline-flex items-center">
             <BrandMark
               variant="compact"
-              className="h-[26px] w-[44px] transition-transform duration-300 group-hover:scale-105"
+              className="h-[25px] w-[42px] transition-transform duration-300 group-hover:scale-105"
             />
           </span>
           <span className="inline-flex items-center sm:hidden">
             <BrandMark variant="micro" className="h-[24px] w-[32px]" />
           </span>
-          <span className="font-display text-[15px] font-bold tracking-[0.03em] text-[var(--ink-primary)] sm:text-[16px]">
-            KYAW ZAY YA HEIN
+          <span className="font-display text-[15px] font-bold tracking-[0.02em] text-[var(--ink-primary)] sm:text-[16px]">
+            Kyaw Zay Ya Hein
           </span>
         </a>
 
-        {/* Architectural Coordinates Cell (Desktop) */}
-        <div className="hidden xl:flex items-center px-6 font-mono-tech text-[11px] tracking-[0.12em] text-[var(--ink-muted)]">
-          {PROFILE.coordinates}
-        </div>
+        {/* Zone 2: Calm Plain-English Navigation */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+          {NAV_LINKS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                className={`font-body text-[14px] font-semibold transition-colors duration-200 ${
+                  isActive
+                    ? 'text-[var(--accent)]'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
 
-        {/* Navigation & Controls Cell */}
-        <div className="flex items-center gap-2 px-4 py-2.5 sm:gap-4 sm:px-6">
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 mr-2">
-            {NAV_LINKS.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  className={`font-mono-tech text-[11.5px] tracking-[0.12em] transition-colors duration-200 ${
-                    isActive
-                      ? 'text-[var(--accent)] font-semibold'
-                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* ⌘K Command Palette Trigger */}
+        {/* Zone 3: Compact Utility Controls */}
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={onOpenPalette}
-            className="inline-flex h-9 items-center gap-1.5 border border-[var(--hairline-strong)] bg-[var(--bg-elevated)] px-2.5 font-mono-tech text-[11px] tracking-[0.06em] text-[var(--ink-primary)] transition-colors duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 border border-[var(--hairline-strong)] bg-[var(--bg-elevated)] px-2.5 font-mono-tech text-[11px] text-[var(--ink-secondary)] transition-colors duration-200 hover:border-[var(--accent)] hover:text-[var(--ink-primary)] cursor-pointer"
             aria-label="Open command palette"
-            title="Command Palette (Ctrl+K or ⌘K)"
+            title="Quick jump (Ctrl+K or ⌘K)"
           >
             <Command className="h-3.5 w-3.5" aria-hidden="true" />
             <span>K</span>
           </button>
 
-          {/* Segmented [ PARCHMENT | COSMIC ] Switcher */}
           <div
             className="hidden sm:inline-flex h-9 items-stretch border border-[var(--hairline-strong)] p-[2px]"
             role="group"
@@ -101,7 +95,7 @@ export function Navbar({
               type="button"
               onClick={() => onThemeChange('parchment')}
               aria-pressed={theme === 'parchment'}
-              className={`px-2.5 font-mono-tech text-[10.5px] tracking-[0.1em] transition-all duration-200 cursor-pointer ${
+              className={`px-2.5 font-mono-tech text-[10.5px] tracking-[0.08em] transition-all duration-200 cursor-pointer ${
                 theme === 'parchment'
                   ? 'bg-[var(--ink-primary)] text-[var(--bg-canvas)] font-semibold'
                   : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -113,7 +107,7 @@ export function Navbar({
               type="button"
               onClick={() => onThemeChange('cosmic')}
               aria-pressed={theme === 'cosmic'}
-              className={`px-2.5 font-mono-tech text-[10.5px] tracking-[0.1em] transition-all duration-200 cursor-pointer ${
+              className={`px-2.5 font-mono-tech text-[10.5px] tracking-[0.08em] transition-all duration-200 cursor-pointer ${
                 theme === 'cosmic'
                   ? 'bg-[#7447c8] text-white font-semibold'
                   : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -123,7 +117,6 @@ export function Navbar({
             </button>
           </div>
 
-          {/* Mobile Drawer Toggle (44x44 touch target) */}
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
@@ -136,22 +129,19 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Mobile Architectural Drawer */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="border-t border-[var(--hairline)] bg-[var(--bg-canvas)] px-5 py-5 md:hidden">
-          <div className="mb-4 font-mono-tech text-[11px] tracking-[0.1em] text-[var(--ink-muted)]">
-            {PROFILE.coordinates}
-          </div>
           <nav aria-label="Mobile navigation" className="flex flex-col border-t border-[var(--hairline)]">
             {NAV_LINKS.map((item, idx) => (
               <a
                 key={item.id}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between border-b border-[var(--hairline)] py-3.5 font-mono-tech text-[13px] tracking-[0.12em] text-[var(--ink-primary)]"
+                className="flex items-center justify-between border-b border-[var(--hairline)] py-3.5 text-[15px] font-semibold text-[var(--ink-primary)]"
               >
                 <span>{item.label}</span>
-                <span className="text-[11px] text-[var(--ink-muted)]">0{idx + 1}</span>
+                <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">0{idx + 1}</span>
               </a>
             ))}
             <a
@@ -159,19 +149,18 @@ export function Navbar({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between border-b border-[var(--hairline)] py-3.5 font-mono-tech text-[13px] tracking-[0.12em] text-[var(--accent)]"
+              className="flex items-center justify-between border-b border-[var(--hairline)] py-3.5 text-[15px] font-semibold text-[var(--accent)]"
             >
-              <span>RÉSUMÉ (PDF)</span>
+              <span>Download Résumé (PDF)</span>
               <span>↗</span>
             </a>
           </nav>
 
-          {/* Mobile Theme Toggle */}
           <div className="mt-4 grid grid-cols-2 border border-[var(--hairline-strong)] p-1">
             <button
               type="button"
               onClick={() => onThemeChange('parchment')}
-              className={`min-h-[40px] font-mono-tech text-[11px] tracking-[0.1em] ${
+              className={`min-h-[42px] font-mono-tech text-[11px] tracking-[0.08em] ${
                 theme === 'parchment'
                   ? 'bg-[var(--ink-primary)] text-[var(--bg-canvas)] font-semibold'
                   : 'text-[var(--ink-muted)]'
@@ -182,7 +171,7 @@ export function Navbar({
             <button
               type="button"
               onClick={() => onThemeChange('cosmic')}
-              className={`min-h-[40px] font-mono-tech text-[11px] tracking-[0.1em] ${
+              className={`min-h-[42px] font-mono-tech text-[11px] tracking-[0.08em] ${
                 theme === 'cosmic'
                   ? 'bg-[#7447c8] text-white font-semibold'
                   : 'text-[var(--ink-muted)]'
