@@ -1,42 +1,35 @@
 # Kyaw Zay Ya Hein — Portfolio
 
-Personal portfolio site. Pure static HTML/CSS/JS — no build step, no dependencies.
+Personal engineering & design portfolio built with **Vite + React 19 + TypeScript + Tailwind CSS v4 + Motion**.
 
-## Preview locally
+## Design System — Mineral Parchment × Cosmic Midnight Architecture
 
-Open `index.html` directly in a browser, or serve it:
+- **Brand Identity**: Approved Variation B Origami KZ Monogram (`Compact` desktop / `Micro` mobile)
+- **Typography**: `Fraunces` (Display & Editorial Serif) · `Nunito` (Body) · `JetBrains Mono` (Telemetry, Coordinates & Specs)
+- **Dual-Theme Palette**:
+  - **Mineral Parchment** *(default)*: Tactile `#E9E5EE` mineral stone + `#0B0920` Cosmic Midnight ink + `#5A32B8` Royal Violet accents + full-bleed `#0B0920` Cosmic Midnight interactive theater bands
+  - **Cosmic Midnight**: Full `#060412` deep-space canvas with Luminous Lavender `#DCC5FF` & Electric Violet `#7447C8` accents
+- **Interactive Craft**:
+  - Live **MatchGuard Order State Engine** (`PLACED → ACCEPTED → SHIPPED → COMPLETED`, SEC-01..13)
+  - Live **Baganetic A* Shortest-Path Lab** (calibrated admissible heuristic over Bagan pagoda road graph)
+  - Live **DayofGlow Hybrid AI Mode Telemetry**
+  - **`⌘K` / `Ctrl+K` Command Palette** for instant navigation, theme toggle, résumé download, and email copy
+
+## Local Development
 
 ```bash
-python -m http.server 8000
-# → http://localhost:8000
+npm install
+npm run dev
 ```
 
-## Deploy (free) — GitHub Pages
+## Production Build
 
 ```bash
-cd portfolio
-git init
-git add .
-git commit -m "Portfolio v1"
-git branch -M main
-git remote add origin https://github.com/KyawZayYaHein/portfolio.git
-git push -u origin main
+npm run build
+npm run preview
 ```
 
-Then on GitHub: **Settings → Pages → Source: main branch, / (root)**.
-Site goes live at `https://kyawzayyahein.github.io/portfolio/`.
+## GitHub Pages Deployment
 
-(Alternative: drag the folder into vercel.com or netlify.com for a nicer URL.)
-
-## Structure
-
-- `index.html` — everything: hero, skills, 3 case studies, process, contact
-- `styles.css` — design tokens at the top (`:root`) control the whole theme
-- `assets/` — optimized project screenshots (Memoora, Baganetic web, Baganetic mobile)
-
-## Design language — "Dream Gradient"
-
-Derived from the Memoora design system: lavender→sky gradients
-(#4a44c6 / #a8d8ff / #f7c8e8), Fraunces + Nunito, pill geometry, soft shadows.
-Each case card gets its own tinted world: lavender (Memoora), warm sand
-(Baganetic web), and heritage cream (the current Baganetic Mobile build).
+A GitHub Actions workflow is included at `.github/workflows/deploy.yml`.
+In your repository **Settings → Pages**, set **Source** to **GitHub Actions**, and every push to `main` will automatically build and publish `dist/` to `https://kyawzayyahein.github.io/portfolio/`.

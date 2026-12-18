@@ -1,0 +1,188 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: clip;
+    transition: background-color 280ms var(--ease-architectural),
+      color 280ms var(--ease-architectural);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 20, 'WONK' 0;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #ffffff;
+  }
+
+  html[data-theme='cosmic'] ::selection {
+    background-color: #7447c8;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile fine mineral paper / film grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Architectural container rails (outer hairline frame matching concept mockup) */
+.arch-shell {
+  width: min(1360px, 100%);
+  margin-inline: auto;
+  border-inline: 1px solid var(--hairline);
+}
+
+@media (max-width: 767px) {
+  .arch-shell {
+    border-inline: none;
+  }
+}
+
+/* Registration crosshairs (+) at 4 corners of architectural plates */
+.crosshair-frame {
+  position: relative;
+}
+
+.crosshair-mark {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.crosshair-mark::before,
+.crosshair-mark::after {
+  content: '';
+  position: absolute;
+  background-color: var(--crosshair);
+}
+
+.crosshair-mark::before {
+  top: 6px;
+  left: 0;
+  width: 13px;
+  height: 1px;
+}
+
+.crosshair-mark::after {
+  left: 6px;
+  top: 0;
+  width: 1px;
+  height: 13px;
+}
+
+.crosshair-tl {
+  top: -7px;
+  left: -7px;
+}
+.crosshair-tr {
+  top: -7px;
+  right: -7px;
+}
+.crosshair-bl {
+  bottom: -7px;
+  left: -7px;
+}
+.crosshair-br {
+  bottom: -7px;
+  right: -7px;
+}
+
+/* Cosmic primary CTA glow in Cosmic theme */
+html[data-theme='cosmic'] .btn-arch-primary {
+  border-color: rgba(168, 121, 255, 0.72);
+  box-shadow: 0 0 24px rgba(116, 71, 200, 0.34), inset 0 0 18px rgba(168, 121, 255, 0.14);
+}
+
+html[data-theme='cosmic'] .btn-arch-primary:hover {
+  border-color: #dcc5ff;
+  box-shadow: 0 0 32px rgba(168, 121, 255, 0.5), inset 0 0 22px rgba(220, 197, 255, 0.22);
+}
+
+/* Subtle cosmic dot grid for theater panels */
+.theater-grid-bg {
+  background-image: radial-gradient(rgba(220, 197, 255, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Smooth equalizer waveform pulse for DayofGlow AI theater widget */
+@keyframes signalBar {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.signal-bar {
+  transform-origin: center;
+  animation: signalBar 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-bar {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

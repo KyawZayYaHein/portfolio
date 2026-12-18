@@ -1,0 +1,127 @@
+/* ============================================================================
+   KZYH Design System — Mineral Parchment × Cosmic Midnight Architecture
+   Typography: Fraunces (Display) · Nunito (Body) · JetBrains Mono (Technical)
+   Approved Brand Palette: #0B0920 · #5A32B8 · #7447C8 · #DCC5FF · #A5B4FC
+   ============================================================================ */
+
+:root,
+html[data-theme='parchment'] {
+  color-scheme: light;
+
+  /* Light-first Mineral Parchment surfaces (non-white tactile architectural stone) */
+  --bg-canvas: #e9e5ee;
+  --bg-surface: #e1dce9;
+  --bg-elevated: #f1edf6;
+  --bg-nav: rgba(233, 229, 238, 0.88);
+
+  /* Ink hierarchy (WCAG AAA / AA verified) */
+  --ink-primary: #0b0920;
+  --ink-secondary: #35304d;
+  --ink-muted: #5a5474;
+
+  /* Brand accents */
+  --accent: #5a32b8;
+  --accent-strong: #432098;
+  --accent-soft: rgba(90, 50, 184, 0.1);
+  --accent-glow: rgba(116, 71, 200, 0.28);
+
+  /* Architectural hairlines */
+  --hairline: rgba(11, 9, 32, 0.14);
+  --hairline-strong: rgba(11, 9, 32, 0.28);
+  --crosshair: rgba(11, 9, 32, 0.52);
+
+  /* Primary controls */
+  --btn-primary-bg: #0b0920;
+  --btn-primary-fg: #f7f5fb;
+  --btn-primary-hover: #1e1646;
+
+  /* Permanent Cosmic Midnight Theater bands */
+  --theater-bg: #0b0920;
+  --theater-surface: #120f2b;
+  --theater-elevated: #19153a;
+  --theater-ink: #f6f3ff;
+  --theater-secondary: #c9c1e3;
+  --theater-muted: #938bb4;
+  --theater-lavender: #dcc5ff;
+  --theater-violet: #7447c8;
+  --theater-periwinkle: #a5b4fc;
+  --theater-hairline: rgba(220, 197, 255, 0.16);
+  --theater-hairline-strong: rgba(220, 197, 255, 0.34);
+
+  /* Brand Mark SVG stops (Royal Midnight Ink) */
+  --mark-stop-1: #0b0920;
+  --mark-stop-2: #2e1863;
+  --mark-stop-3: #5a32b8;
+  --mark-stop-4: #472496;
+  --mark-orbit: #5a32b8;
+  --mark-star: #0b0920;
+
+  /* Portrait treatment (Editorial natural studio blend) */
+  --portrait-filter: contrast(1.03) saturate(0.96);
+  --portrait-vignette: linear-gradient(180deg, rgba(11, 9, 32, 0) 68%, rgba(11, 9, 32, 0.08) 100%);
+  --grain-opacity: 0.032;
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion */
+  --ease-architectural: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-theme='cosmic'] {
+  color-scheme: dark;
+
+  --bg-canvas: #060412;
+  --bg-surface: #0d0a1f;
+  --bg-elevated: #14102d;
+  --bg-nav: rgba(6, 4, 18, 0.86);
+
+  --ink-primary: #f6f3ff;
+  --ink-secondary: #c9c1e3;
+  --ink-muted: #928ab3;
+
+  --accent: #dcc5ff;
+  --accent-strong: #efe4ff;
+  --accent-soft: rgba(220, 197, 255, 0.1);
+  --accent-glow: rgba(116, 71, 200, 0.48);
+
+  --hairline: rgba(220, 197, 255, 0.14);
+  --hairline-strong: rgba(220, 197, 255, 0.3);
+  --crosshair: rgba(220, 197, 255, 0.65);
+
+  --btn-primary-bg: #140f33;
+  --btn-primary-fg: #ffffff;
+  --btn-primary-hover: #211852;
+
+  --theater-bg: #0a081b;
+  --theater-surface: #110e2a;
+  --theater-elevated: #181439;
+  --theater-ink: #f6f3ff;
+  --theater-secondary: #cbc3e6;
+  --theater-muted: #958db8;
+  --theater-lavender: #dcc5ff;
+  --theater-violet: #8b5cf6;
+  --theater-periwinkle: #a5b4fc;
+  --theater-hairline: rgba(220, 197, 255, 0.16);
+  --theater-hairline-strong: rgba(220, 197, 255, 0.36);
+
+  /* Brand Mark SVG stops (Luminous Starlight) */
+  --mark-stop-1: #ffffff;
+  --mark-stop-2: #f4ecff;
+  --mark-stop-3: #d0b3ff;
+  --mark-stop-4: #a879ff;
+  --mark-orbit: #d0b3ff;
+  --mark-star: #ffffff;
+
+  /* Portrait dark-cosmic editorial vignette */
+  --portrait-filter: contrast(1.06) brightness(0.92) saturate(0.92);
+  --portrait-vignette: radial-gradient(
+      ellipse at 52% 38%,
+      rgba(11, 9, 32, 0) 35%,
+      rgba(6, 4, 18, 0.52) 100%
+    ),
+    linear-gradient(180deg, rgba(116, 71, 200, 0.14) 0%, rgba(6, 4, 18, 0.42) 100%);
+  --grain-opacity: 0.045;
+}
