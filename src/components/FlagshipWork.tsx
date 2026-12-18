@@ -1,12 +1,12 @@
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { FLAGSHIP_PROJECTS, type FlagshipProject } from '../data/portfolioData';
+import { FLAGSHIP_PROJECTS } from '../data/portfolioData';
 
 interface FlagshipWorkProps {
-  onSelectProject: (project: FlagshipProject) => void;
+  onOpenCaseStudy: (id: string) => void;
 }
 
-export function FlagshipWork({ onSelectProject }: FlagshipWorkProps) {
+export function FlagshipWork({ onOpenCaseStudy }: FlagshipWorkProps) {
   return (
     <section id="work" className="scroll-mt-20 border-b border-[var(--hairline)]">
       <div className="arch-shell">
@@ -86,10 +86,10 @@ export function FlagshipWork({ onSelectProject }: FlagshipWorkProps) {
                 <div className="mt-8 flex flex-wrap items-center gap-4 pt-2">
                   <button
                     type="button"
-                    onClick={() => onSelectProject(project)}
+                    onClick={() => onOpenCaseStudy(project.id)}
                     className="group inline-flex min-h-[44px] items-center gap-2.5 border border-[var(--ink-primary)] bg-[var(--btn-primary-bg)] px-5 py-2.5 font-mono-tech text-[11.5px] font-medium tracking-[0.1em] text-[var(--btn-primary-fg)] transition-colors hover:bg-[var(--btn-primary-hover)] cursor-pointer"
                   >
-                    <span>CASE STUDY &amp; SPECS</span>
+                    <span>READ CASE STUDY</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </button>
 
@@ -109,9 +109,9 @@ export function FlagshipWork({ onSelectProject }: FlagshipWorkProps) {
               <div className="flex items-center bg-[var(--bg-surface)]/45 px-5 py-8 sm:px-10 sm:py-10 lg:col-span-7 lg:px-12 lg:py-12">
                 <button
                   type="button"
-                  onClick={() => onSelectProject(project)}
+                  onClick={() => onOpenCaseStudy(project.id)}
                   className="group crosshair-frame block w-full text-left focus:outline-none cursor-pointer"
-                  aria-label={`Open ${project.name} case study and architecture specs`}
+                  aria-label={`Read ${project.name} full case study`}
                 >
                   <span className="crosshair-mark crosshair-tl" aria-hidden="true" />
                   <span className="crosshair-mark crosshair-tr" aria-hidden="true" />

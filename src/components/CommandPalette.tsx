@@ -8,6 +8,7 @@ interface CommandPaletteProps {
   onClose: () => void;
   theme: ThemeMode;
   onThemeChange: (next: ThemeMode) => void;
+  onOpenCaseStudy: (id: string) => void;
 }
 
 interface CommandAction {
@@ -24,6 +25,7 @@ export function CommandPalette({
   onClose,
   theme,
   onThemeChange,
+  onOpenCaseStudy,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [selectedIdx, setSelectedIdx] = useState(0);
@@ -33,6 +35,13 @@ export function CommandPalette({
   const actions = useMemo<CommandAction[]>(() => {
     const jumpTo = (hash: string) => {
       onClose();
+      if (window.location.hash.startsWith('#/case-study/')) {
+        window.location.hash = hash.replace('#', '');
+        window.setTimeout(() => {
+          document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+        return;
+      }
       const target = document.querySelector(hash);
       if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -42,11 +51,11 @@ export function CommandPalette({
     return [
       ...FLAGSHIP_PROJECTS.map((p) => ({
         id: `project-${p.id}`,
-        group: 'FLAGSHIP SYSTEMS',
-        label: `${p.index} — ${p.name}`,
+        group: 'CASE STUDIES',
+        label: `${p.index} — ${p.name} Case Study`,
         hint: p.stack.slice(0, 3).join(' · '),
-        keywords: `${p.name} ${p.role} ${p.stack.join(' ')}`,
-        run: () => jumpTo(`#${p.id}`),
+        keywords: `${p.name} ${p.role} ${p.stack.join(' ')} case study`,
+        run: () => onOpenCaseStudy(p.id),
       })),
       {
         id: 'nav-lab',
@@ -105,7 +114,7 @@ export function CommandPalette({
         },
       },
     ];
-  }, [copied, onClose, onThemeChange, theme]);
+  }, [copied, onClose, onOpenCaseStudy, onThemeChange, theme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
