@@ -88,7 +88,7 @@ export const CASE_STUDIES: Record<string, CaseStudyDetail> = {
     repoLabel: 'Inspect Repository on GitHub',
     repoUrl: 'https://github.com/KyawZayYaHein/TrustedMarketplace',
     heroImage: {
-      src: './assets/matchguard/matchguard_home.jpg',
+      src: './assets/matchguard/matchguard_catalog_hd.png',
       alt: 'MatchGuard verified-seller marketplace catalog desktop interface',
     },
     meta: {
@@ -185,7 +185,7 @@ export const CASE_STUDIES: Record<string, CaseStudyDetail> = {
       layout: 'single',
       plates: [
         {
-          src: './assets/matchguard/matchguard_home.jpg',
+          src: './assets/matchguard/matchguard_catalog_hd.png',
           alt: 'MatchGuard verified-seller marketplace catalog',
           label: 'PLATE 01 · MARKETPLACE CATALOG',
           caption:
@@ -386,7 +386,7 @@ export const CASE_STUDIES: Record<string, CaseStudyDetail> = {
     repoLabel: 'Inspect Repository on GitHub',
     repoUrl: 'https://github.com/KyawZayYaHein/Baganetic',
     heroImage: {
-      src: './assets/baganetic/web_home.jpg',
+      src: './assets/baganetic/web_home.png',
       alt: 'Baganetic web travel platform over misty Bagan temples',
     },
     meta: {
@@ -475,7 +475,7 @@ export const CASE_STUDIES: Record<string, CaseStudyDetail> = {
       layout: 'single',
       plates: [
         {
-          src: './assets/baganetic/web_home.jpg',
+          src: './assets/baganetic/web_home.png',
           alt: 'Baganetic web landing interface over misty Bagan temples',
           label: 'PLATE 01 · BAGANETIC WEB LANDING',
           caption:

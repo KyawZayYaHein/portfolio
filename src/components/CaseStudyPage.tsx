@@ -204,7 +204,7 @@ export function CaseStudyPage({
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="crosshair-frame mt-10"
+              className="crosshair-frame mx-auto mt-10 max-w-[1060px]"
             >
               <span className="crosshair-mark crosshair-tl" aria-hidden="true" />
               <span className="crosshair-mark crosshair-tr" aria-hidden="true" />
@@ -530,7 +530,7 @@ export function CaseStudyPage({
                     {study.gallery.plates.map((plate) => (
                       <figure
                         key={plate.src}
-                        className="m-0 border border-[var(--hairline-strong)] bg-[var(--bg-elevated)]"
+                        className="m-0 max-w-[960px] border border-[var(--hairline-strong)] bg-[var(--bg-elevated)]"
                       >
                         <img
                           src={plate.src}

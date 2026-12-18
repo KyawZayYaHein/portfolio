@@ -297,7 +297,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     mediaType: 'image',
     images: [
       {
-        src: './assets/matchguard/matchguard_home.jpg',
+        src: './assets/matchguard/matchguard_catalog_hd.png',
         alt: 'MatchGuard non-custodial verified-seller marketplace interface',
       },
     ],
@@ -397,7 +397,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     mediaType: 'bagan-lab',
     images: [
       {
-        src: './assets/baganetic/web_home.jpg',
+        src: './assets/baganetic/web_home.png',
         alt: 'Baganetic full-stack travel web platform over misty Bagan temple horizon',
       },
     ],
