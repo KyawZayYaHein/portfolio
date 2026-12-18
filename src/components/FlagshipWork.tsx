@@ -135,7 +135,7 @@ export function FlagshipWork({ onSelectProject }: FlagshipWorkProps) {
                               src={img.src}
                               alt={img.alt}
                               loading="lazy"
-                              className="h-full w-full object-cover"
+                              className="block h-auto w-full"
                             />
                           </div>
                         ))}
@@ -147,7 +147,7 @@ export function FlagshipWork({ onSelectProject }: FlagshipWorkProps) {
                         src={project.images[0].src}
                         alt={project.images[0].alt}
                         loading="lazy"
-                        className="aspect-[16/9.5] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.018]"
+                        className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.015]"
                       />
                     </div>
                   )}
